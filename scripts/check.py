@@ -181,6 +181,11 @@ def main():
                 problems.append(f"{name}: heading jumps h{previous} -> h{level}")
             previous = level
 
+    for path in sorted(DOCS.glob("*.html")):
+        doubled = sorted(set(re.findall(r"&amp;#?\w+;", path.read_text(encoding="utf-8"))))
+        if doubled:
+            problems.append(f"{path.name}: text escaped twice {doubled}")
+
     low = []
     for fg, bg, minimum, where in PAIRS:
         r = ratio(fg, bg)

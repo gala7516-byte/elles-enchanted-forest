@@ -95,7 +95,7 @@ def figure(kind, name, caption="", eager=False):
         img = (f'<img src="{full}" width="{w}" height="{h}" alt="{html.escape(alt)}" '
                f'loading="{loading}">')
         badge = '<span class="badge badge-built">Built</span> '
-    label = re.sub(r"<[^>]+>", "", caption).split(".")[0].strip() or "image"
+    label = html.unescape(re.sub(r"<[^>]+>", "", caption)).split(".")[0].strip() or "image"
     return (f'<figure><a class="zoom" href="{full}" aria-label="Open larger image: {html.escape(label)}">{img}</a>'
             f'<figcaption>{badge}{caption}</figcaption></figure>')
 
