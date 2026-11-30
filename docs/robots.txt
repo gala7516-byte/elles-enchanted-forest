@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gala7516-byte.github.io/elles-enchanted-forest/sitemap.xml
