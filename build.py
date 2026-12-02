@@ -378,7 +378,8 @@ def layout(meta, body):
 </div></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="index.html"><img class="keep" src="assets/img/brand/logo-wide-leaf.png" width="275" height="90" alt="Elle&#x27;s Enchanted Forest, playground for everyone. Home"></a>
-<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<div class="header-actions"><a class="header-donate" href="donate.html">Donate</a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button></div>
 <nav class="site-nav" id="site-nav" aria-label="Main"><ul>{nav_html}</ul></nav>
 </div></header>
 <main id="main" tabindex="-1">
