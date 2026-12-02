@@ -63,6 +63,8 @@ li { margin-bottom: .35rem; }
 .wrap { width: 100%; max-width: calc(var(--wrap) + 40px); margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 .narrow { max-width: 820px; }
 
+.preview-banner { margin: 0; background: #fff3d1; color: #33270a; text-align: center; font-weight: 700; font-size: .92rem; padding: 6px 16px; border-bottom: 2px solid #a97c0c; }
+
 /* ---------- Utility bar + header ---------- */
 .utility { background: var(--forest-950); color: var(--on-dark-soft); font-size: .86rem; }
 .utility .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; }

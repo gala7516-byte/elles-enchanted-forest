@@ -19,6 +19,8 @@ OUT = ROOT / "docs"
 # ---------------------------------------------------------------- settings ---
 # Public address of the site, used for social sharing and the sitemap.
 BASE_URL = os.environ.get("BASE_URL", "").rstrip("/")
+# PREVIEW=1 builds a review copy: hidden from search engines, with a banner.
+PREVIEW = os.environ.get("PREVIEW") == "1"
 
 # Set to False to hide dollar figures and show "Contact us" on every level.
 SHOW_AMOUNTS = True
@@ -341,7 +343,9 @@ def layout(meta, body):
     base = ""
     if slug == "404.html" and BASE_URL:
         base = f'<base href="{BASE_URL}/">\n'
-    robots = '<meta name="robots" content="noindex">\n' if slug == "404.html" else ""
+    robots = '<meta name="robots" content="noindex">\n' if slug == "404.html" or PREVIEW else ""
+    banner = ('<p class="preview-banner">Preview for review. This is not the live website.</p>\n'
+              if PREVIEW else "")
     nav_html = "".join(links)
     return f"""<!doctype html>
 <html lang="en">
@@ -366,7 +370,7 @@ def layout(meta, body):
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="utility"><div class="wrap">
+{banner}<div class="utility"><div class="wrap">
 <p>A playground for everyone &middot; Rocky River, Ohio</p>
 <div class="display-tools" role="group" aria-label="Display options">
 <button type="button" data-toggle="large-text" aria-pressed="false">Larger text</button>
@@ -469,7 +473,9 @@ def main():
         (OUT / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
+        (OUT / "robots.txt").write_text(
+            "User-agent: *\nDisallow: /\n" if PREVIEW
+            else f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
     print(f"Built {len(built)} pages into {OUT}: {', '.join(built)}")
 
 
