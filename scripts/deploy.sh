@@ -7,6 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 REPO="${1:-elles-enchanted-forest}"
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+[ "$BRANCH" = main ] || { echo "You are on the '$BRANCH' branch. Only main is published."; exit 1; }
 command -v gh >/dev/null || { echo "Install the GitHub CLI first: brew install gh"; exit 1; }
 gh auth status >/dev/null 2>&1 || { echo "Sign in first: gh auth login --web"; exit 1; }
 

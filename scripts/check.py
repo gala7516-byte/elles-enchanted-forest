@@ -98,8 +98,17 @@ PAIRS = [
     ("#d5e4d8", "#0e2a1f", 4.5, "soft text on forest"),
     ("#d5e4d8", "#143d2b", 4.5, "soft text on forest card"),
     ("#d5e4d8", "#0a2016", 4.5, "footer text"),
-    ("#ffffff", "#0e2a1f", 4.5, "nav text"),
-    ("#ffffff", "#1d5a3e", 4.5, "nav hover / hero gradient top"),
+    ("#3a2a1e", "#fdf6ea", 4.5, "nav text, top of warm header"),
+    ("#3a2a1e", "#f1e1c6", 4.5, "nav text, bottom of warm header"),
+    ("#3a2a1e", "#e6cfa8", 4.5, "nav hover"),
+    ("#143d2b", "#f1e1c6", 4.5, "Partner link in warm header"),
+    ("#ffffff", "#143d2b", 4.5, "Donate button in header"),
+    ("#1d5a3e", "#f1e1c6", 3.0, "logo on warm header (non-text)"),
+    ("#8a6240", "#f1e1c6", 3.0, "menu button border (non-text)"),
+    ("#93261f", "#f1e1c6", 3.0, "current page underline (non-text)"),
+    ("#ffffff", "#1d5a3e", 4.5, "hero gradient top"),
+    ("#93261f", "#ffffff", 4.5, "recognition count on white"),
+    ("#0e2a1f", "#e6f0e2", 4.5, "Available tag"),
     ("#ffffff", "#215d41", 4.5, "page hero lightest point"),
     ("#f2c14e", "#0e2a1f", 4.5, "gold text on forest"),
     ("#f2c14e", "#143d2b", 4.5, "gold link on forest card"),
@@ -161,13 +170,13 @@ def main():
                 external.setdefault(href, set()).add(name)
                 continue
             if href.startswith("mailto:"):
-                if not re.match(r"mailto:[^@\s]+@[^@\s?]+\.[a-zA-Z]+(\?|$)", href):
+                if not re.match(r"mailto:([^@\s]+@[^@\s?]+\.[a-zA-Z]+)?(\?|$)", href):
                     problems.append(f"{name}: bad mail link {href}")
                 continue
             if href.startswith("tel:"):
                 continue
             target, _, anchor = href.partition("#")
-            target = target or name
+            target = target.partition("?")[0] or name
             if not (DOCS / target).exists():
                 problems.append(f"{name}: missing file {href}")
             elif anchor and (target not in pages or anchor not in pages[target].ids):
