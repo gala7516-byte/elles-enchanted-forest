@@ -107,7 +107,6 @@ PHOTOS = {
     "playground/chimes": (1400, 1050, 700, "Elle, in her adaptive stroller, and her sister at a tall green leaf-shaped chime, while a smiling woman kneels to play it with a mallet."),
     "tdc/merry-go-round": (1400, 1050, 700, "Smiling children in wheelchairs and adaptive strollers ride a wheel-in merry-go-round, surrounded by dancers in matching blue team jackets."),
     "tdc/dancers-structure": (1400, 1050, 700, "Dozens of young dancers in matching blue jackets pose on and around a playground structure under autumn trees, one hanging upside down."),
-    "tdc/walker": (1000, 1250, 600, "A smiling toddler in a pink jacket walks across blue rubber surfacing with a purple walker."),
     "events/swim-duck": (1200, 900, 700, "Four smiling girls at an indoor pool stand around a giant inflatable yellow rubber duck, with star-shaped balloons overhead."),
     "events/dine-to-donate": (960, 720, None, "Two smiling volunteers in yellow Elle's Enchanted Forest T-shirts behind a restaurant bar during a dine-to-donate night."),
 }
