@@ -30,7 +30,7 @@ python3 scripts/check.py
 git add -A
 git diff --cached --quiet || git commit -q -m "Publish site for $URL
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 if [ "$EXISTS" = 0 ]; then
   gh repo create "$OWNER/$REPO" --public --homepage "$URL" \
