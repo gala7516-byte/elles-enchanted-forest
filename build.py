@@ -21,6 +21,8 @@ OUT = ROOT / "docs"
 BASE_URL = os.environ.get("BASE_URL", "").rstrip("/")
 # PREVIEW=1 builds a review copy: hidden from search engines, with a banner.
 PREVIEW = os.environ.get("PREVIEW") == "1"
+# DOMAIN=example.org writes the CNAME file GitHub Pages needs for a custom domain.
+DOMAIN = os.environ.get("DOMAIN", "").strip()
 
 # Set to False to hide dollar figures and show "Contact us" on every level.
 SHOW_AMOUNTS = True
@@ -420,7 +422,7 @@ def layout(meta, body):
 
 def share_links():
     """Share buttons. site.js swaps in the address of the page being viewed."""
-    site = BASE_URL or "https://gala7516-byte.github.io/elles-enchanted-forest"
+    site = BASE_URL or "https://ellesenchantedforest.org"
     from urllib.parse import quote
     fb = "https://www.facebook.com/sharer/sharer.php?u=" + quote(site + "/", safe="")
     em = ("mailto:?subject=" + quote("Elle's Enchanted Forest: a playground for everyone")
@@ -475,6 +477,11 @@ def main():
         (OUT / path.name).write_text(layout(meta, body), encoding="utf-8")
         built.append(path.name)
     (OUT / ".nojekyll").write_text("")
+    cname = OUT / "CNAME"
+    if DOMAIN and not PREVIEW:
+        cname.write_text(DOMAIN + "\n")
+    elif cname.exists():
+        cname.unlink()
     if BASE_URL:
         urls = "".join(
             f"<url><loc>{BASE_URL}/{'' if n == 'index.html' else n}</loc></url>"
