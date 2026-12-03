@@ -100,6 +100,7 @@ PHOTOS = {
     "events/world-record-certificate": (540, 960, None, "A framed Guinness World Records certificate for the largest fingerprint painting, achieved by Elle's Enchanted Forest in 2016."),
     "events/5k-finish": (960, 540, None, "Runners at a 5K finish line with purple balloons, including a woman holding a small child and a runner breaking the finish tape."),
     "events/whole-foods-day": (592, 696, None, "Flyer: Shop Whole Foods and Benefit a Local Cause, November 16, 2016, when 5% of purchases at the Rocky River store went to the playground."),
+    "events/swim-duck": (1200, 900, 700, "Four smiling girls at an indoor pool stand around a giant inflatable yellow rubber duck, with star-shaped balloons overhead."),
     "events/dine-to-donate": (960, 720, None, "Two smiling volunteers in yellow Elle's Enchanted Forest T-shirts behind a restaurant bar during a dine-to-donate night."),
 }
 
